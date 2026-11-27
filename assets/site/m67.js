@@ -104,7 +104,7 @@
     ctx.fillStyle = 'rgba(200,212,235,0.75)'; ctx.font = '10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'top';
     ctx.textAlign = 'left'; ctx.fillText(PARAM[param].lo, kx, ky + 9);
     ctx.textAlign = 'right'; ctx.fillText(PARAM[param].hi, kx + kw, ky + 9);
-    ctx.textAlign = 'center'; ctx.fillText(PARAM[param].mid || '= truth', kx + kw / 2, ky + 9);
+    ctx.textAlign = 'center'; ctx.fillText(PARAM[param].mid || '= literature', kx + kw / 2, ky + 9);
   }
 
   // ---------- histogram ----------
@@ -136,19 +136,19 @@
       }
       ctx.stroke();
     }
-    // the truth: the cluster's known value, shared by every member
+    // the cluster's literature value, shared by every member
     const xl = XH(D.lit[param]);
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(xl, pt); ctx.lineTo(xl, h - pb); ctx.stroke();
     ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
-    const tag = 'TRUTH', tw = ctx.measureText(tag).width + 10, tx = Math.min(Math.max(xl - tw / 2, pl), w - pr - tw);
+    const tag = 'LITERATURE', tw = ctx.measureText(tag).width + 10, tx = Math.min(Math.max(xl - tw / 2, pl), w - pr - tw);
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tx, 0, tw, 14, 7) : ctx.rect(tx, 0, tw, 14); ctx.fill();
     ctx.fillStyle = '#0f1729'; ctx.textAlign = 'left'; ctx.fillText(tag, tx + 5, 7.5);
     ctx.strokeStyle = 'rgba(200,212,235,0.25)'; ctx.beginPath(); ctx.moveTo(pl, h - pb); ctx.lineTo(w - pr, h - pb); ctx.stroke();
     ctx.fillStyle = 'rgba(200,212,235,0.65)'; ctx.font = '10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'top';
     ctx.textAlign = 'left'; ctx.fillText(String(lo), pl, h - pb + 4);
     ctx.textAlign = 'right'; ctx.fillText(String(hi), w - pr, h - pb + 4);
-    ctx.textAlign = 'center'; ctx.fillText(PARAM[param].label + ' of each star  ·  white line = truth', w / 2, h - pb + 4);
+    ctx.textAlign = 'center'; ctx.fillText(PARAM[param].label + ' of each star  ·  white line = literature value', w / 2, h - pb + 4);
   }
 
   // P(binary): histogram over members of each star's P(binary); a hovered star is marked.
@@ -197,8 +197,8 @@
     }
     if (!D) return;
     const cov = Math.round(D.coverage68[method][param] * 100);
-    statEl.innerHTML = `<b>${cov}%</b> of stars' 68% intervals contain the <em class="truth">true</em> ${PARAM[param].name}` +
-      ` <span><em class="truth">Truth</em>: ${PARAM[param].label} = ${PARAM[param].lit}, the cluster's known value, shared by every member · ${method}: ${METHOD_NOTE[method]}</span>`;
+    statEl.innerHTML = `<b>${cov}%</b> of stars' 68% intervals contain the <em class="truth">literature</em> ${PARAM[param].name}` +
+      ` <span><em class="truth">Literature value</em>: ${PARAM[param].label} = ${PARAM[param].lit}, the cluster's published value, shared by every member · ${method}: ${METHOD_NOTE[method]}</span>`;
     const legend = method !== 'NPE' ? ' <span class="k-npe">outline: NPE</span>' : '';
     if (hover === null) {
       detailEl.innerHTML = `<span class="k-main">${method}</span>, all 894 members pooled.${legend} <span class="hint">Hover over or tap a star for its own posterior.</span>`;
@@ -206,7 +206,7 @@
       const m = D.methods[method][param], f = PARAM[param].fmt;
       detailEl.innerHTML = `<span class="k-main">${method}</span>, one star: G = ${D.G[hover].toFixed(2)}, BP−RP = ${D.BPRP[hover].toFixed(2)}, ` +
         `T<sub>eff</sub> ≈ ${D.methods.RVNP.teff[hover].toLocaleString()} K · ${PARAM[param].label} ${f(m.p50[hover])} ` +
-        `[${f(m.p16[hover])}, ${f(m.p84[hover])}] vs truth ${f(D.lit[param])}${legend}`;
+        `[${f(m.p16[hover])}, ${f(m.p84[hover])}] vs literature ${f(D.lit[param])}${legend}`;
     }
   }
 
