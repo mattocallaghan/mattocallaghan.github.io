@@ -477,3 +477,7 @@ section { padding: 64px 0; }
 .paper-claim b { color: #f1d9a8; font-weight: 600; }
 .explorer em.truth { font-style: normal; font-weight: 600; color: #fff; border-bottom: 2px solid #fff; padding-bottom: 0; }
 .explorer canvas.m67-hist { height: 92px; }
+
+/* Side by side: start the intro level with the top of the paper panel */
+.hero-grid { align-items: start; }
+@media (min-width: 961px) { .hero-intro { padding-top: 17px; } }
